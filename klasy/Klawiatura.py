@@ -1,7 +1,7 @@
 class Klawiatura:
   def __init__(self):
     self.tekst = ""
-    self.tajny_kod = "2137"
+    self.tajny_kod = "2137" #trzeba wybrac jakis kod
     
   def dopisz_znak(self, znak):
     self.tekst += znak
