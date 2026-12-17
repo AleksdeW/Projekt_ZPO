@@ -30,7 +30,7 @@ jobs:
 
       - name: Zbuduj plik .exe
         run: |
-          pyinstaller --onefile --name "Projekt_ZPO-${{ github.ref_name }}" kod_programu.py
+          pyinstaller --onefile --name "Projekt_ZPO-${{ github.ref_name }}" main.py
           # Jeśli program ma GUI (okienko) i nie chcesz konsoli w tle, dodaj flagę: --noconsole
           # Jeśli kod wczytuje pliki z folderu dane/, dodaj: --add-data "dane;dane"
 
