@@ -1,0 +1,27 @@
+name: Automatyczny Release
+
+on:
+  push:
+    tags:
+      - 'v*' # Uruchamia się dla każdego taga zaczynającego się od "v", np. v1.0
+
+permissions:
+  contents: write # Wymagane, aby GitHub Actions mogło utworzyć Release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Pobierz kod
+        uses: actions/checkout@v4
+
+      - name: Spakuj projekt do ZIP
+        run: zip -r Projekt_ZPO-${{ github.ref_name }}.zip . -x ".git/*" ".github/*"
+
+      - name: Utwórz Release na GitHubie
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "Wersja ${{ github.ref_name }}"
+          generate_release_notes: true
+          files: Projekt_ZPO-${{ github.ref_name }}.zip
