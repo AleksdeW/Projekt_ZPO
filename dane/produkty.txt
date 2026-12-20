@@ -1,0 +1,3 @@
+Coca-Cola;7;4.50
+Woda;5;2.00
+Baton;3;3.50
