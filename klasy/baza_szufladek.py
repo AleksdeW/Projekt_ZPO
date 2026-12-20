@@ -1,6 +1,5 @@
 from klasy.szufladka import Szufladka
 from klasy.wyjatki import NiepoprawnyNumerException
-import json
 
 class BazaSzufladek:
     def __init__(self, max_szufladek=12):
@@ -31,21 +30,23 @@ class BazaSzufladek:
         return oferta
 
     def wczytaj_z_pliku(self, plik):
-        with open(plik, "r", encoding="utf-8") as dane:
-            dane = json.load(dane)
-
         licznik = 1
-        for produkt in dane:
-            nazwa = produkt["nazwa"]
-            ilosc = produkt["ilosc"]
-            cena = produkt["cena"]
+        with open(plik, "r", encoding="utf-8") as dane:
+            for linia in dane:
+                linia = linia.strip()
+                if not linia:
+                    continue
 
-            while ilosc>0:
-                do_dodania = min(ilosc, 5)
-                nowa_szufladka=Szufladka(licznik, nazwa, cena, do_dodania)
-                self.dodaj_szufladke(nowa_szufladka)
-                ilosc -= do_dodania
-                licznik += 1
+                nazwa, ilosc, cena = linia.split(";")
+                ilosc = int(ilosc)
+                cena = float(cena)
+
+                while ilosc>0:
+                    do_dodania = min(ilosc, 5)
+                    nowa_szufladka=Szufladka(licznik, nazwa, cena, do_dodania)
+                    self.dodaj_szufladke(nowa_szufladka)
+                    ilosc -= do_dodania
+                    licznik += 1
 
 
 
