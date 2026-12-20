@@ -56,12 +56,20 @@ def test_podaj_produkty():
     assert "Cola" in oferta[0]
 
 #sprawdzenie, czy metoda dobrze dzieli produkty na szufladki
-def test_wczytanie_z_pliku():
-    baza = BazaSzufladek()
-    baza.wczytaj_z_pliku("dane/produkty.json")
+def test_wczytanie_z_pliku(tmp_path):
+    plik_testowy = tmp_path / "produkty_test.txt"
+    plik_testowy.write_text(
+        "Coca-Cola;7;4.50\n"
+        "Woda;5;2.00\n"
+        "Baton;3;3.50\n",
+        encoding="utf-8"
+    )
 
-    assert len(baza.podaj_produkty()) == 5 #szufladki
-    assert baza.pobierz_szufladke(3).ilosc == 2
-    assert baza.pobierz_szufladke(5).nazwa_produktu == "Baton"
+    baza = BazaSzufladek()
+    baza.wczytaj_z_pliku(plik_testowy)
+
+    assert len(baza.podaj_produkty()) == 4  # 2x Cola (5+2), 1x Woda (5), 1x Baton (3)
+    assert baza.pobierz_szufladke(2).ilosc == 2
+    assert baza.pobierz_szufladke(4).nazwa_produktu == "Baton"
 
 
